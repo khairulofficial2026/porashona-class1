@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পড়াশোনা — প্রথম শ্রেণি | অ্যানিমেশনে খেলতে খেলতে শেখা</title>
+<meta name="description" content="প্রথম শ্রেণির বাংলা, English ও গণিত — অ্যানিমেশন, খেলা আর কুইজে খেলতে খেলতে শেখা। প্রজেক্টরে ক্লাসে দেখানোর উপযোগী।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --ink:#25304d;--muted:#5b6a8c;--bg:#fff8ec;--card:#ffffff;
+ --pink:#ff5d8f;--orange:#ff9f2e;--yellow:#ffc61a;--green:#2ec27e;--blue:#3d9bff;--purple:#8b5cf6;--teal:#14b8c4;
+ --radius:26px;--shadow:0 14px 34px rgba(37,48,77,.14);
+}
+html{scroll-behavior:smooth}
+body{font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;font-size:18px;line-height:1.55}
+h1,h2,h3,.display{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+section{padding:64px 0}
+.sec-tag{display:inline-block;background:#fff;border:2px dashed var(--orange);color:#c46a00;font-weight:700;padding:4px 16px;border-radius:999px;font-size:15px;margin-bottom:12px}
+.sec-title{font-size:clamp(30px,5vw,46px);font-weight:800;margin-bottom:8px}
+.sec-sub{color:var(--muted);max-width:640px;font-size:19px}
+.center{text-align:center}.center .sec-sub{margin:0 auto}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(255,248,236,.92);backdrop-filter:blur(10px);border-bottom:3px solid #ffe3ae}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Baloo Da 2";font-size:27px;font-weight:800}
+.logo-badge{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--pink),var(--orange));display:grid;place-items:center;font-size:25px;box-shadow:0 8px 18px rgba(255,93,143,.4);animation:wiggle 3.2s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg) translateY(-3px)}}
+.nav-links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{font-weight:600;padding:8px 14px;border-radius:999px;font-size:16.5px}
+.nav-links a:hover{background:#ffe9c4}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;padding:13px 26px;border-radius:999px;color:#fff;background:linear-gradient(135deg,var(--pink),var(--orange));box-shadow:0 10px 22px rgba(255,120,60,.42);transition:transform .15s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active{transform:scale(.97)}
+.btn.blue{background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 10px 22px rgba(90,110,255,.4)}
+.btn.ghost{background:#fff;color:var(--ink);border:3px solid #ffd98a;box-shadow:none}
+.btn.small{padding:9px 18px;font-size:16px}
+.stars-pill{background:#fff;border:3px solid var(--yellow);border-radius:999px;padding:6px 16px;font-weight:800;font-size:17px;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:56px 0 74px;background:linear-gradient(180deg,#bfe9ff 0%,#e3f6ff 45%,var(--bg) 100%);overflow:hidden}
+.sun{position:absolute;top:26px;right:5%;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,#ffe873,#ffb52e);box-shadow:0 0 0 16px rgba(255,198,26,.25),0 0 70px rgba(255,181,46,.75);animation:sunPulse 4s ease-in-out infinite}
+@keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.95;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud.c1{width:150px;height:44px;top:52px;left:-170px;animation-duration:46s}
+.cloud.c2{width:110px;height:34px;top:130px;left:-130px;animation-duration:64s;animation-delay:-30s}
+.cloud.c1::before{width:64px;height:64px;top:-30px;left:22px}.cloud.c1::after{width:46px;height:46px;top:-20px;right:20px}
+.cloud.c2::before{width:48px;height:48px;top:-22px;left:16px}.cloud.c2::after{width:34px;height:34px;top:-14px;right:14px}
+@keyframes drift{to{transform:translateX(calc(100vw + 360px))}}
+.floaty{position:absolute;font-family:"Baloo Da 2";font-weight:800;border-radius:18px;display:grid;place-items:center;color:#fff;box-shadow:var(--shadow);animation:floaty 4.5s ease-in-out infinite;user-select:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(5deg)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(42px,7vw,72px);font-weight:800}
+.hero h1 .hl{color:var(--pink);position:relative;white-space:nowrap}
+.hero h1 .hl2{color:var(--blue)}
+.hero p.lead{font-size:clamp(19px,2.6vw,23px);color:#3d4a6b;margin:16px 0 26px;max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.stat{background:#fff;border-radius:20px;padding:12px 20px;box-shadow:var(--shadow);text-align:center;min-width:104px}
+.stat b{font-family:"Baloo Da 2";font-size:29px;display:block;line-height:1.1}
+.stat span{color:var(--muted);font-size:15px;font-weight:600}
+.mascot-box{position:relative;text-align:center}
+.mascot{width:min(360px,82vw);animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 22px 22px rgba(37,48,77,.22))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-16px) rotate(1.5deg)}}
+.speech{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:14px 20px;font-weight:700;font-size:19px;display:inline-block;margin-top:6px;position:relative;animation:floaty 5s ease-in-out infinite}
+.speech::before{content:"";position:absolute;top:-11px;left:50%;width:22px;height:22px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:4px}
+.rainbow{position:absolute;left:50%;bottom:-330px;transform:translateX(-50%);width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,transparent 58%,rgba(139,92,246,.35) 58.5%,rgba(139,92,246,.35) 62%,rgba(61,155,255,.35) 62.5%,rgba(61,155,255,.35) 66%,rgba(46,194,126,.35) 66.5%,rgba(46,194,126,.35) 70%,rgba(255,198,26,.4) 70.5%,rgba(255,198,26,.4) 74%,rgba(255,159,46,.4) 74.5%,rgba(255,159,46,.4) 78%,rgba(255,93,143,.4) 78.5%,rgba(255,93,143,.4) 82%,transparent 82.5%);pointer-events:none}
+
+/* ---------- class section ---------- */
+.class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:34px}
+.class-card{background:var(--card);border-radius:var(--radius);padding:24px 14px 18px;text-align:center;box-shadow:var(--shadow);border:4px solid transparent;transition:transform .18s;position:relative;overflow:hidden}
+.class-card .num{font-family:"Baloo Da 2";font-size:52px;font-weight:800;line-height:1}
+.class-card .name{font-weight:700;font-size:19px;margin-top:4px}
+.class-card .state{font-size:14.5px;font-weight:700;margin-top:6px;display:inline-block;padding:2px 12px;border-radius:999px}
+.class-card.ready{cursor:pointer}
+.class-card.ready:hover{transform:translateY(-7px) rotate(-1deg)}
+.class-card.active{border-color:var(--green)}
+.class-card .state.on{background:#d9f7e8;color:#0d7a4a}
+.class-card.soon{opacity:.62;filter:saturate(.55)}
+.class-card .state.off{background:#eef1f8;color:var(--muted)}
+.class-card .ribbon{position:absolute;top:14px;right:-34px;background:var(--green);color:#fff;font-weight:800;font-size:13px;padding:3px 40px;transform:rotate(38deg)}
+
+/* ---------- subjects ---------- */
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:36px}
+.subject{border-radius:32px;padding:30px 26px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer;transition:transform .18s;text-align:left;width:100%}
+.subject:hover{transform:translateY(-8px)}
+.subject::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.16);right:-70px;bottom:-100px}
+.subject .icon{font-size:64px;display:block;animation:floaty 4s ease-in-out infinite;width:max-content}
+.subject h3{font-size:34px;font-weight:800;margin:8px 0 4px}
+.subject p{font-size:17.5px;opacity:.95;max-width:88%}
+.subject .meta{margin-top:16px;display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1}
+.chip{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.5);padding:3px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.subject .go{margin-top:18px;background:#fff;color:var(--ink);font-weight:800;padding:10px 22px;border-radius:999px;display:inline-block;font-size:17px;position:relative;z-index:1}
+.sub-bangla{background:linear-gradient(140deg,#ff5d8f,#ff8a3d)}
+.sub-english{background:linear-gradient(140deg,#3d9bff,#8b5cf6)}
+.sub-math{background:linear-gradient(140deg,#0fb5a3,#2ec27e)}
+
+/* ---------- lessons ---------- */
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 24px}
+.tab{font-size:20px;font-weight:800;padding:13px 30px;border-radius:999px;background:#fff;border:3.5px solid #e6ebf7;color:var(--muted);transition:all .15s}
+.tab:hover{transform:translateY(-2px)}
+.tab.sel-bangla{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 10px 20px rgba(255,93,143,.4)}
+.tab.sel-english{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 20px rgba(61,155,255,.4)}
+.tab.sel-math{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 10px 20px rgba(46,194,126,.4)}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.lesson{background:#fff;border-radius:24px;padding:22px;box-shadow:var(--shadow);border-bottom:8px solid #e6ebf7;cursor:pointer;transition:transform .16s;text-align:left;width:100%}
+.lesson:hover{transform:translateY(-6px) rotate(-.6deg)}
+.lesson .emo{font-size:46px;display:block;animation:floaty 4.6s ease-in-out infinite;width:max-content}
+.lesson h3{font-size:23px;font-weight:800;margin:8px 0 3px}
+.lesson p{color:var(--muted);font-size:16px}
+.lesson .tags{margin-top:12px;display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:13.5px;font-weight:700;background:#fff3da;color:#a86200;padding:2px 11px;border-radius:999px}
+.lesson.done{border-bottom-color:var(--green)}
+.lesson .done-mark{float:right;background:#d9f7e8;color:#0d7a4a;font-weight:800;border-radius:999px;padding:2px 12px;font-size:14px}
+
+/* ---------- play zone ---------- */
+.play{background:linear-gradient(180deg,#efe7ff,#fff8ec)}
+.game-card{background:#fff;border-radius:32px;box-shadow:var(--shadow);padding:30px;margin-top:26px}
+.game-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.game-head h3{font-size:29px;font-weight:800}
+.game-head p{color:var(--muted);width:100%;font-size:17px}
+.letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:13px;margin-top:22px}
+.letter{aspect-ratio:1;border-radius:22px;font-family:"Baloo Da 2";font-size:40px;font-weight:800;color:#fff;display:grid;place-items:center;box-shadow:0 8px 16px rgba(37,48,77,.18);transition:transform .13s;position:relative}
+.letter:hover{transform:translateY(-5px) rotate(-2deg) scale(1.05)}
+.letter:active{transform:scale(.92)}
+.letter.pop{animation:pop .55s ease}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(6deg)}70%{transform:scale(.94)}100%{transform:scale(1)}}
+.big-show{text-align:center;padding:10px 0 2px;min-height:150px}
+.big-show .glyph{font-family:"Baloo Da 2";font-size:110px;font-weight:800;line-height:1.05;display:inline-block}
+.big-show .word{font-size:34px;font-weight:800}
+.big-show .word .emo{font-size:44px}
+.bounce-in{animation:bounceIn .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bounceIn{0%{transform:scale(.3) translateY(40px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+.count-stage{text-align:center;font-size:56px;letter-spacing:8px;line-height:1.35;padding:14px 6px;min-height:130px}
+.count-stage span{display:inline-block;animation:bounceIn .5s both}
+.choices{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.choice{font-family:"Baloo Da 2";font-size:36px;font-weight:800;min-width:104px;padding:14px 26px;border-radius:22px;background:#fff;border:4px solid #dbe4f7;box-shadow:var(--shadow);transition:all .14s}
+.choice:hover{transform:translateY(-4px);border-color:var(--blue)}
+.choice.right{background:#d9f7e8;border-color:var(--green);animation:pop .55s ease}
+.choice.wrong{background:#ffe1e1;border-color:#ff6b6b;animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.feedback{text-align:center;font-size:25px;font-weight:800;min-height:40px;margin-top:16px}
+.sum-line{text-align:center;font-family:"Baloo Da 2";font-size:clamp(44px,8vw,72px);font-weight:800}
+.sum-visual{text-align:center;font-size:44px;letter-spacing:6px;line-height:1.4}
+.game-tools{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+
+/* ---------- quiz ---------- */
+.quiz-box{background:linear-gradient(140deg,#25304d,#3d4a7a);color:#fff;border-radius:32px;padding:34px;box-shadow:var(--shadow);margin-top:26px;position:relative;overflow:hidden}
+.quiz-box .q{font-size:clamp(26px,4.5vw,38px);font-weight:800;font-family:"Baloo Da 2";text-align:center;margin:8px 0 24px}
+.quiz-box .choice{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+.quiz-box .choice.right{background:#2ec27e;border-color:#2ec27e}
+.quiz-box .choice.wrong{background:#ff6b6b;border-color:#ff6b6b}
+.progress{height:16px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--orange));border-radius:999px;transition:width .45s ease}
+.quiz-meta{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+
+/* ---------- features / teacher ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px}
+.feat{background:#fff;border-radius:26px;padding:26px 22px;box-shadow:var(--shadow)}
+.feat .emo{font-size:48px;display:block;animation:floaty 4.4s ease-in-out infinite;width:max-content}
+.feat h3{font-size:23px;font-weight:800;margin:8px 0 4px}
+.feat p{color:var(--muted);font-size:16.5px}
+.teacher{background:linear-gradient(140deg,#0d7a4a,#14b8c4);color:#fff;border-radius:36px;padding:40px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.teacher h2{font-size:clamp(28px,4.5vw,40px);font-weight:800}
+.teacher ul{list-style:none;margin-top:14px;font-size:19px;font-weight:600}
+.teacher li{padding:5px 0}
+.teacher .screen{background:#10233f;border-radius:20px;padding:14px;box-shadow:0 18px 34px rgba(0,0,0,.3);transform:rotate(1.5deg)}
+.teacher .screen-in{background:linear-gradient(180deg,#bfe9ff,#fff8ec);border-radius:12px;padding:26px 18px;text-align:center;color:var(--ink)}
+.teacher .screen-in .big{font-family:"Baloo Da 2";font-size:64px;font-weight:800;line-height:1.1}
+footer{background:#25304d;color:#c9d4f2;padding:44px 0 34px;text-align:center}
+footer .logo{justify-content:center;color:#fff}
+footer p{margin-top:10px;font-size:16px}
+
+/* ---------- modal ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(24,32,58,.66);backdrop-filter:blur(4px);z-index:100;display:none;place-items:center;padding:16px}
+.modal-bg.open{display:grid}
+.modal{background:#fff;border-radius:32px;max-width:680px;width:100%;max-height:92vh;overflow:auto;padding:34px;position:relative;animation:bounceIn .45s cubic-bezier(.2,1.5,.4,1)}
+.modal .close{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;background:#ffe1e1;font-size:22px;font-weight:800}
+.modal .emo-big{font-size:84px;text-align:center;display:block;animation:bob 3s ease-in-out infinite}
+.modal h3{font-size:34px;font-weight:800;text-align:center}
+.modal .steps{margin:18px 0;display:grid;gap:12px}
+.modal .step{display:flex;gap:14px;background:#fff8ec;border:2.5px dashed #ffd98a;border-radius:18px;padding:14px 16px;font-size:19px;font-weight:600;align-items:flex-start}
+.modal .step b.n{background:var(--orange);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;font-family:"Baloo Da 2"}
+.modal .practice{background:#eaf4ff;border-radius:18px;padding:16px;text-align:center;font-size:21px;font-weight:800}
+
+/* confetti */
+.confetti{position:fixed;top:-16px;z-index:200;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:#25304d;color:#fff;font-weight:700;font-size:18px;padding:14px 28px;border-radius:999px;z-index:150;transition:transform .35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* projector mode: bigger everything, calmer background */
+body.projector{font-size:23px;background:#fffdf6}
+body.projector .hero p.lead{font-size:28px}
+body.projector .lesson p,body.projector .feat p{font-size:20px}
+body.projector .letter{font-size:52px}
+body.projector .big-show .glyph{font-size:150px}
+body.projector .count-stage{font-size:74px}
+body.projector section{padding:44px 0}
+body.projector .nav-links{display:none}
+
+@media(max-width:860px){
+ .hero-grid{grid-template-columns:1fr;text-align:center}
+ .hero p.lead{margin-inline:auto}.hero-cta,.hero-stats{justify-content:center}
+ .teacher{grid-template-columns:1fr;padding:28px}
+ .nav-links{display:none}
+ .sun{width:70px;height:70px}
+ .floaty{display:none}
+ section{padding:46px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top"><span class="logo-badge">📚</span> পড়াশোনা</a>
+  <nav class="nav-links">
+   <a href="#classes">শ্রেণি</a><a href="#subjects">বিষয়</a><a href="#lessons">পাঠ</a>
+   <a href="#play">খেলাঘর</a><a href="#quiz">কুইজ</a><a href="#teacher">শিক্ষক</a>
+  </nav>
+  <span class="stars-pill" title="তোমার জমানো তারা">⭐ <span id="starCount">০</span></span>
+ </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+ <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="rainbow"></div>
+ <div class="floaty" style="left:4%;top:16%;width:74px;height:74px;font-size:42px;background:var(--pink)">অ</div>
+ <div class="floaty" style="left:9%;bottom:14%;width:64px;height:64px;font-size:36px;background:var(--blue);animation-delay:-1.4s">A</div>
+ <div class="floaty" style="right:6%;bottom:20%;width:70px;height:70px;font-size:40px;background:var(--green);animation-delay:-2.6s">৫</div>
+ <div class="floaty" style="right:14%;top:38%;width:56px;height:56px;font-size:30px;background:var(--purple);animation-delay:-.8s">+</div>
+ <div class="wrap hero-grid">
+  <div>
+   <span class="sec-tag">🎈 প্রথম শ্রেণি · সম্পূর্ণ বাংলায়</span>
+   <h1>খেলতে খেলতে<br><span class="hl">পড়াশোনা</span> <span class="hl2">শিখি!</span></h1>
+   <p class="lead">বাংলা, English আর গণিত — প্রতিটি পাঠ এখানে রঙিন অ্যানিমেশন, মজার খেলা আর কুইজ। বইয়ের পড়াই, শুধু চোখে দেখে আর হাতে-কলমে করে শেখা।</p>
+   <div class="hero-cta">
+    <a class="btn" href="#lessons">▶️ পাঠ শুরু করো</a>
+    <a class="btn blue" href="#play">🎮 খেলাঘরে যাও</a>
+    <button class="btn ghost" id="projectorBtn" type="button">🖥️ প্রজেক্টর মোড</button>
+   </div>
+   <div class="hero-stats">
+    <div class="stat"><b style="color:var(--pink)">৩</b><span>টি বিষয়</span></div>
+    <div class="stat"><b style="color:var(--blue)" id="statLessons">–</b><span>টি পাঠ</span></div>
+    <div class="stat"><b style="color:var(--green)">৫</b><span>টি খেলা</span></div>
+    <div class="stat"><b style="color:var(--orange)">⭐</b><span>তারা জমাও</span></div>
+   </div>
+  </div>
+  <div class="mascot-box">
+   <!-- original mascot drawn in SVG -->
+   <svg class="mascot" viewBox="0 0 300 300" role="img" aria-label="প্যাঁচা বন্ধু">
+    <ellipse cx="150" cy="272" rx="86" ry="16" fill="rgba(37,48,77,.16)"/>
+    <path d="M62 96 Q40 40 92 58 Q74 78 78 100Z" fill="#8b5cf6"/>
+    <path d="M238 96 Q260 40 208 58 Q226 78 222 100Z" fill="#8b5cf6"/>
+    <ellipse cx="150" cy="168" rx="96" ry="104" fill="#a78bfa"/>
+    <ellipse cx="150" cy="196" rx="62" ry="70" fill="#ede9ff"/>
+    <path d="M58 160 Q22 196 52 238 Q78 214 76 176Z" fill="#8b5cf6"/>
+    <path d="M242 160 Q278 196 248 238 Q222 214 224 176Z" fill="#8b5cf6"/>
+    <circle cx="112" cy="128" r="34" fill="#fff"/><circle cx="188" cy="128" r="34" fill="#fff"/>
+    <circle cx="112" cy="132" r="16" fill="#25304d"/><circle cx="188" cy="132" r="16" fill="#25304d"/>
+    <circle cx="118" cy="125" r="6" fill="#fff"/><circle cx="194" cy="125" r="6" fill="#fff"/>
+    <path d="M136 156 L164 156 L150 176Z" fill="#ff9f2e"/>
+    <circle cx="82" cy="162" r="13" fill="#ffb3c9"/><circle cx="218" cy="162" r="13" fill="#ffb3c9"/>
+    <path d="M96 66 Q150 30 204 66 L196 40 Q150 14 104 40Z" fill="#25304d"/>
+    <rect x="188" y="34" width="8" height="34" rx="4" fill="#ffc61a"/>
+    <circle cx="192" cy="74" r="9" fill="#ffc61a"/>
+    <g>
+     <rect x="96" y="216" width="108" height="52" rx="8" fill="#ff5d8f"/>
+     <rect x="104" y="222" width="92" height="40" rx="5" fill="#fff"/>
+     <line x1="150" y1="222" x2="150" y2="262" stroke="#ffd3e2" stroke-width="5"/>
+     <text x="118" y="252" font-size="26" font-weight="800" fill="#ff5d8f" font-family="sans-serif">অ</text>
+     <text x="162" y="252" font-size="24" font-weight="800" fill="#3d9bff" font-family="sans-serif">A৫</text>
+    </g>
+    <path d="M118 272 q10 12 22 0 M160 272 q10 12 22 0" stroke="#ff9f2e" stroke-width="8" fill="none" stroke-linecap="round"/>
+   </svg>
+   <br><span class="speech">হ্যালো বন্ধু! 👋 আমি প্যাঁচা স্যার,<br>চলো একসাথে শিখি!</span>
+  </div>
+ </div>
+</div>
+
+<!-- ================= CLASSES (future classes plug in here) ================= -->
+<section id="classes">
+ <div class="wrap">
+  <div class="center">
+   <span class="sec-tag">🏫 শ্রেণি বেছে নাও</span>
+   <h2 class="sec-title">কোন ক্লাসে পড়ো তুমি?</h2>
+   <p class="sec-sub">এখন <b>প্রথম শ্রেণি</b> তৈরি। বাকি ক্লাসগুলো একে একে যোগ হচ্ছে — একই ওয়েবসাইটেই সব পাবে।</p>
+  </div>
+  <div class="class-grid" id="classGrid"></div>
+ </div>
+</section>
+
+<!-- ================= SUBJECTS ================= -->
+<section id="subjects" style="padding-top:10px">
+ <div class="wrap">
+  <span class="sec-tag">📖 প্রথম শ্রেণির বই</span>
+  <h2 class="sec-title">তিনটি বিষয়, তিনটি অভিযান!</h2>
+  <p class="sec-sub">যেকোনো বিষয়ে চাপ দিলেই সেই বিষয়ের সব পাঠ খুলে যাবে।</p>
+  <div class="subject-grid" id="subjectGrid"></div>
+ </div>
+</section>
+
+<!-- ================= LESSONS ================= -->
+<section id="lessons" style="padding-top:10px">
+ <div class="wrap">
+  <span class="sec-tag">🎬 অ্যানিমেশন পাঠ</span>
+  <h2 class="sec-title">পাঠ খোলো, দেখে শেখো</h2>
+  <p class="sec-sub">প্রতিটি পাঠে ধাপে ধাপে বোঝানো আর শেষে ছোট্ট অনুশীলনী। পাঠ শেষ করলে ⭐ তারা পাবে!</p>
+  <div class="tabs" id="subjectTabs"></div>
+  <div class="lesson-grid" id="lessonGrid"></div>
+ </div>
+</section>
+
+<!-- ================= PLAY ZONE ================= -->
+<section id="play" class="play">
+ <div class="wrap">
+  <div class="center">
+   <span class="sec-tag">🎮 খেলাঘর</span>
+   <h2 class="sec-title">খেলো আর শেখো</h2>
+   <p class="sec-sub">বর্ণে চাপ দিলে শব্দ শুনবে, গুনে উত্তর দিলে তারা পাবে। প্রজেক্টরে পুরো ক্লাস মিলে খেলা যায়!</p>
+  </div>
+
+  <!-- Bangla letters -->
+  <div class="game-card">
+   <div class="game-head"><h3>🅰️ বাংলা বর্ণমালা</h3><p>বর্ণে চাপ দাও — বড় হয়ে দেখাবে আর উচ্চারণ শোনাবে।</p></div>
+   <div class="big-show" id="bnShow"><span class="glyph" style="color:var(--pink)">অ</span><div class="word"><span class="emo">🐍</span> অজগর</div></div>
+   <div class="letter-grid" id="bnGrid"></div>
+  </div>
+
+  <!-- English letters -->
+  <div class="game-card">
+   <div class="game-head"><h3>🔤 English Alphabet</h3><p>Tap a letter — hear it and see a word!</p></div>
+   <div class="big-show" id="enShow"><span class="glyph" style="color:var(--blue)">A</span><div class="word"><span class="emo">🍎</span> Apple</div></div>
+   <div class="letter-grid" id="enGrid"></div>
+  </div>
+
+  <!-- Counting -->
+  <div class="game-card">
+   <div class="game-head"><h3>🍎 গুনে বলো তো!</h3><p>ছবিগুলো গুনে সঠিক সংখ্যায় চাপ দাও।</p></div>
+   <div class="count-stage" id="countStage"></div>
+   <div class="choices" id="countChoices"></div>
+   <div class="feedback" id="countFeedback"></div>
+   <div class="game-tools"><button class="btn small blue" type="button" id="countNext">🔄 আরেকটা দাও</button></div>
+  </div>
+
+  <!-- Addition -->
+  <div class="game-card">
+   <div class="game-head"><h3>➕ যোগের খেলা</h3><p>দুই দলের ছবি মিলিয়ে মোট কত হয়?</p></div>
+   <div class="sum-line" id="sumLine"></div>
+   <div class="sum-visual" id="sumVisual"></div>
+   <div class="choices" id="sumChoices"></div>
+   <div class="feedback" id="sumFeedback"></div>
+   <div class="game-tools"><button class="btn small blue" type="button" id="sumNext">🔄 আরেকটা দাও</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+ <div class="wrap">
+  <div class="center">
+   <span class="sec-tag">🏆 কুইজ</span>
+   <h2 class="sec-title">তুমি কতটা শিখলে?</h2>
+   <p class="sec-sub">১০টি প্রশ্ন — বাংলা, English আর গণিত মিলিয়ে।</p>
+  </div>
+  <div class="quiz-box">
+   <div class="quiz-meta"><span id="quizStep">প্রশ্ন ১ / ১০</span><span>⭐ <span id="quizScore">০</span></span></div>
+   <div class="progress"><i id="quizBar"></i></div>
+   <div class="q" id="quizQ"></div>
+   <div class="choices" id="quizChoices"></div>
+   <div class="feedback" id="quizFeedback"></div>
+   <div class="game-tools"><button class="btn small" type="button" id="quizRestart" style="display:none">🔄 আবার খেলো</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section style="padding-top:6px">
+ <div class="wrap">
+  <div class="center">
+   <span class="sec-tag">✨ পাঠে যা যা থাকে</span>
+   <h2 class="sec-title">প্রতিটি পাঠ যেন ছোট্ট অভিযান</h2>
+  </div>
+  <div class="feat-grid">
+   <div class="feat"><span class="emo">🎬</span><h3>অ্যানিমেশন দৃশ্য</h3><p>বইয়ের কথাই রঙিন ছবি আর নড়াচড়ায় — চোখে দেখলেই মনে থাকে।</p></div>
+   <div class="feat"><span class="emo">🔊</span><h3>শব্দ শুনে শেখা</h3><p>বর্ণ আর শব্দে চাপ দিলেই উচ্চারণ শোনা যায়, নিজে নিজে অনুশীলন হয়।</p></div>
+   <div class="feat"><span class="emo">🎮</span><h3>খেলা ও কাজ</h3><p>গোনা, যোগ, মেলানো — বইয়ের “কাজ”গুলো হাতে-কলমে খেলার ছলে।</p></div>
+   <div class="feat"><span class="emo">⭐</span><h3>তারা আর পুরস্কার</h3><p>পাঠ আর কুইজ শেষ করলেই তারা জমে, শেখার আগ্রহ বাড়ে।</p></div>
+   <div class="feat"><span class="emo">🖥️</span><h3>প্রজেক্টরে ক্লাস</h3><p>বড় বড় অক্ষর আর বড় বোতাম — প্রজেক্টরে পুরো ক্লাস দেখতে পায়।</p></div>
+   <div class="feat"><span class="emo">📱</span><h3>মোবাইলেও চলে</h3><p>কোনো লগইন বা টাকা লাগে না। বাড়িতে মোবাইলেই অনুশীলন।</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= TEACHER / PROJECTOR ================= -->
+<section id="teacher" style="padding-top:6px">
+ <div class="wrap">
+  <div class="teacher">
+   <div>
+    <h2>👩‍🏫 শিক্ষক ও অভিভাবকদের জন্য</h2>
+    <ul>
+     <li>✅ পাঠ্যবইয়ের অধ্যায় অনুসরণ করে সাজানো</li>
+     <li>✅ প্রজেক্টর মোডে অক্ষর আরও বড় হয়</li>
+     <li>✅ পুরো পর্দা (Fullscreen) করে ক্লাসে দেখানো যায়</li>
+     <li>✅ পরে অন্য ক্লাসও এই ওয়েবসাইটেই যোগ হবে</li>
+    </ul>
+    <div class="hero-cta" style="margin-top:20px">
+     <button class="btn" type="button" id="fsBtn">⛶ পুরো পর্দা করো</button>
+     <button class="btn ghost" type="button" id="projectorBtn2">🖥️ প্রজেক্টর মোড চালু/বন্ধ</button>
+    </div>
+   </div>
+   <div class="screen"><div class="screen-in">
+    <div style="font-size:44px">🍎🍎🍎 + 🍎🍎</div>
+    <div class="big">৩ + ২ = ৫</div>
+    <div style="font-weight:700;color:var(--muted)">প্রজেক্টরে এত বড় করে দেখাবে!</div>
+   </div></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <a class="logo" href="#top"><span class="logo-badge">📚</span> পড়াশোনা</a>
+  <p>প্রথম শ্রেণির ছোট্ট বন্ধুদের জন্য খেলতে খেলতে শেখা 🎈</p>
+  <p style="opacity:.75">বইয়ের সঙ্গে, বইয়ের বদলে নয় — পরীক্ষায় বইয়ের ভাষাই লিখবে।</p>
+ </div>
+</footer>
+
+<!-- lesson modal -->
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
+ <div class="modal">
+  <button class="close" id="modalClose" type="button" aria-label="বন্ধ করো">✕</button>
+  <span class="emo-big" id="mEmo">📖</span>
+  <h3 id="mTitle"></h3>
+  <p class="center" style="color:var(--muted);font-weight:600" id="mSub"></p>
+  <div class="steps" id="mSteps"></div>
+  <div class="practice" id="mPractice"></div>
+  <div class="game-tools">
+   <button class="btn" type="button" id="mDone">⭐ পাঠ শেষ করলাম!</button>
+   <button class="btn ghost" type="button" id="mSpeak">🔊 শুনে নাও</button>
+  </div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA — নতুন ক্লাস যোগ করতে শুধু CLASSES-এ ready:true করে
+   সেই ক্লাসের subjects/lessons যোগ করলেই হবে।
+   ============================================================ */
+const BN_DIGITS="০১২৩৪৫৬৭৮৯";
+const bn=n=>String(n).replace(/\d/g,d=>BN_DIGITS[d]);
+
+const CLASSES=[
+ {n:1,name:"প্রথম শ্রেণি",color:"#ff5d8f",ready:true},
+ {n:2,name:"দ্বিতীয় শ্রেণি",color:"#ff9f2e",ready:false},
+ {n:3,name:"তৃতীয় শ্রেণি",color:"#ffc61a",ready:false},
+ {n:4,name:"চতুর্থ শ্রেণি",color:"#2ec27e",ready:false},
+ {n:5,name:"পঞ্চম শ্রেণি",color:"#14b8c4",ready:false},
+ {n:6,name:"ষষ্ঠ শ্রেণি",color:"#3d9bff",ready:false},
+ {n:7,name:"সপ্তম শ্রেণি",color:"#8b5cf6",ready:false},
+ {n:8,name:"অষ্টম শ্রেণি",color:"#ec4899",ready:false},
+ {n:9,name:"নবম শ্রেণি",color:"#f97316",ready:false},
+ {n:10,name:"দশম শ্রেণি",color:"#0ea5e9",ready:false},
+ {n:11,name:"একাদশ শ্রেণি",color:"#6366f1",ready:false},
+ {n:12,name:"দ্বাদশ শ্রেণি",color:"#25304d",ready:false},
+];
+
+const SUBJECTS={
+ bangla:{name:"আমার বাংলা বই",short:"বাংলা",icon:"📕",cls:"sub-bangla",color:"#ff5d8f",
+   desc:"বর্ণ, শব্দ, ছড়া আর গল্প — মাতৃভাষা শিখি মজা করে।",book:"১১টি অধ্যায়"},
+ english:{name:"English For Today",short:"English",icon:"📘",cls:"sub-english",color:"#3d9bff",
+   desc:"Letters, words and rhymes — English শেখা খেলার ছলে।",book:"৫টি ইউনিট"},
+ math:{name:"প্রাথমিক গণিত",short:"গণিত",icon:"📗",cls:"sub-math",color:"#2ec27e",
+   desc:"সংখ্যা, যোগ-বিয়োগ আর আকার — ছবি গুনে গুনে শিখি।",book:"১৮টি অধ্যায়"},
+};
+
+/* lesson: [emoji, title, subtitle, [steps], practice] */
+const LESSONS={
+ bangla:[
+  ["🅰️","স্বরবর্ণ শিখি","অ থেকে ঔ — ১১টি স্বরবর্ণ",["অ আ ই ঈ — মুখ খুলে জোরে বলো","উ ঊ ঋ এ ঐ ও ঔ — একে একে চেনো","প্রতিটি বর্ণের সঙ্গে একটি করে শব্দ বলো: অ-অজগর, আ-আম"],"খেলাঘরে গিয়ে সব বর্ণে চাপ দিয়ে শব্দ শোনো!"],
+  ["🔡","ব্যঞ্জনবর্ণ শিখি","ক থেকে ঁ — সব ব্যঞ্জনবর্ণ",["ক খ গ ঘ ঙ — প্রথম সারি","চ ছ জ ঝ ঞ — দ্বিতীয় সারি","ট ঠ ড ঢ ণ, ত থ দ ধ ন — ধীরে ধীরে সবগুলো"],"ক, খ, গ দিয়ে তিনটি শব্দ মুখে বলো।"],
+  ["✏️","কার চিহ্ন","া ি ী ু ূ ে ৈ ো ৌ",["ক + া = কা, ক + ি = কি","কার বসলে বর্ণের শব্দ বদলে যায়","কা কি কী কু কূ কে কৈ কো কৌ — জোরে পড়ো"],"মা, বাবা, দাদা — কোন কার আছে বলো তো?"],
+  ["🧩","শব্দ গঠন","বর্ণ মিলিয়ে শব্দ বানাই",["ক + ল + ম = কলম","ব + ই = বই, আ + ম = আম","দুই-তিন বর্ণের শব্দ নিজে বানাও"],"‘জল’, ‘ফল’, ‘ঘর’ — বর্ণ ভেঙে বলো।"],
+  ["🐦","ছড়া পড়ি","তালে তালে ছড়া",["ছড়া প্রথমে শুনি, তারপর সবাই মিলে বলি","তালে তালে হাততালি দিই","ছবি দেখে ছড়ার মানে বুঝি"],"প্রিয় ছড়াটা বন্ধুদের শোনাও।"],
+  ["🦁","গল্প শুনি","ছবি দেখে গল্প বুঝি",["ছবি দেখে বলো — কে আছে ছবিতে?","গল্প শুনে প্রশ্নের উত্তর দাও","শেষে নিজের ভাষায় গল্পটা বলো"],"গল্পের প্রিয় চরিত্রের ছবি আঁকো।"],
+  ["👨‍👩‍👧","আমার পরিবার","মা, বাবা, ভাই, বোন",["পরিবারের সবার নাম বলো","কে কী কাজ করেন জানো","সবাইকে ভালোবাসা আর সম্মান করি"],"তোমার পরিবারে কে কে আছেন, নাম বলো।"],
+  ["🏫","আমার বিদ্যালয়","স্কুল আমার প্রিয় জায়গা",["স্কুলের নাম আর শিক্ষকের নাম বলো","বন্ধুদের সঙ্গে মিলেমিশে খেলি","বই-খাতা গুছিয়ে রাখি"],"স্কুলে তোমার সবচেয়ে প্রিয় জিনিস কী?"],
+  ["🌧️","ঋতু ও প্রকৃতি","বর্ষা, শীত, বসন্ত",["বর্ষায় বৃষ্টি পড়ে, ছাতা লাগে","শীতে গরম কাপড় পরি","বসন্তে ফুল ফোটে, পাখি গায়"],"আজকের আবহাওয়া কেমন, বলো তো?"],
+  ["🎨","রং চিনি","লাল, নীল, সবুজ, হলুদ",["লাল আপেল, নীল আকাশ","সবুজ গাছ, হলুদ সূর্য","চারপাশের জিনিসের রং বলো"],"তোমার জামার রং কী?"],
+  ["✍️","হাতের লেখা","সুন্দর করে লিখি",["খাতায় লাইনের মধ্যে লিখি","বর্ণ বড় করে, পরিষ্কার করে","প্রতিদিন এক পৃষ্ঠা লেখা অনুশীলন"],"অ থেকে ঔ একবার সুন্দর করে লেখো।"],
+ ],
+ english:[
+  ["🔤","Unit 1: Greetings","Hello! Good morning!",["Say: Hello! How are you?","I am fine, thank you.","Good morning, teacher!"],"বন্ধুকে বলো: Hello! How are you?"],
+  ["🅰️","Unit 2: Alphabet","A B C D — letters and sounds",["A for Apple, B for Ball","C for Cat, D for Dog","Sing the alphabet song together"],"খেলাঘরে A থেকে Z পর্যন্ত চাপ দিয়ে শোনো।"],
+  ["🔢","Unit 3: Numbers","One, two, three…",["One 1, Two 2, Three 3, Four 4, Five 5","Count your fingers in English","Six, Seven, Eight, Nine, Ten"],"Count the apples: 🍎🍎🍎🍎 — how many?"],
+  ["🎨","Unit 4: Colours & Shapes","Red, blue, green, yellow",["Red apple, blue sky","Green leaf, yellow sun","Circle, square, triangle"],"What colour is your bag?"],
+  ["👨‍👩‍👧","Unit 5: My Family","Father, mother, brother, sister",["This is my father. This is my mother.","I love my family.","Draw your family picture"],"Say the names of your family in English."],
+ ],
+ math:[
+  ["🔢","সংখ্যা চিনি ১–১০","এক, দুই, তিন…",["১ এক, ২ দুই, ৩ তিন, ৪ চার, ৫ পাঁচ","৬ ছয়, ৭ সাত, ৮ আট, ৯ নয়, ১০ দশ","আঙুল গুনে গুনে বলো"],"তোমার দুই হাতে মোট কয়টি আঙুল?"],
+  ["🍎","গোনা শিখি","ছবি গুনে সংখ্যা বলি",["প্রতিটি ছবিতে আঙুল দিয়ে গোনো","শেষ সংখ্যাটাই মোট","খেলাঘরে গোনার খেলা খেলো"],"⭐⭐⭐⭐⭐ — কয়টি তারা?"],
+  ["⚖️","বড়–ছোট, বেশি–কম","তুলনা করা শিখি",["হাতি বড়, পিঁপড়া ছোট","কোন দলে বেশি আছে গুনে দেখো","লম্বা–খাটো, ভারী–হালকা চেনো"],"তোমার বই আর খাতা — কোনটা বড়?"],
+  ["🔟","সংখ্যা ১১–২০","এগারো থেকে বিশ",["১১ এগারো, ১২ বারো, ১৩ তেরো","১৪ চৌদ্দ, ১৫ পনেরো, ১৬ ষোলো","১৭ সতেরো, ১৮ আঠারো, ১৯ ঊনিশ, ২০ বিশ"],"১৫-এর পরের সংখ্যা কোনটি?"],
+  ["➕","যোগ করা","মিলিয়ে মোট কত?",["৩টি আপেল আর ২টি আপেল = ৫টি","যোগ মানে একসঙ্গে মেলানো","খেলাঘরে যোগের খেলা খেলো"],"২ + ৩ = কত? আঙুলে গুনে বলো।"],
+  ["➖","বিয়োগ করা","বাদ দিলে কত থাকে?",["৫টি পাখির ২টি উড়ে গেল, রইল ৩টি","বিয়োগ মানে বাদ দেওয়া","ছবি কেটে কেটে গুনো"],"৪ − ১ = কত?"],
+  ["💯","সংখ্যা ২১–৫০","একুশ থেকে পঞ্চাশ",["দশক ধরে ধরে এগিয়ে যাই","২১, ২২, ২৩ … ৩০","একইভাবে ৪০, তারপর ৫০"],"৩৯-এর পরের সংখ্যা বলো।"],
+  ["🔷","আকার চিনি","বৃত্ত, বর্গ, ত্রিভুজ",["বৃত্ত গোল — বলের মতো","বর্গের চার দিক সমান","ত্রিভুজের তিনটি কোণ"],"ঘড়ি কোন আকারের?"],
+  ["📏","পরিমাপ","লম্বা–খাটো মাপি",["হাত দিয়ে, পা দিয়ে মাপা যায়","কার পেনসিল বেশি লম্বা?","ওজন: ভারী আর হালকা"],"তোমার বেঞ্চ কত হাত লম্বা, মেপে দেখো।"],
+  ["🕐","সময় চিনি","সকাল, দুপুর, রাত",["সকালে সূর্য ওঠে, স্কুলে যাই","দুপুরে খাবার খাই","রাতে ঘুমাই"],"তুমি কখন ঘুম থেকে ওঠো?"],
+  ["📅","সপ্তাহের দিন","শনি থেকে শুক্র",["শনি, রবি, সোম, মঙ্গল","বুধ, বৃহস্পতি, শুক্র","সপ্তাহে মোট ৭ দিন"],"আজ কী বার?"],
+  ["💰","টাকা চিনি","কয়েন আর নোট",["১ টাকা, ২ টাকা, ৫ টাকা কয়েন","১০, ২০, ৫০ টাকার নোট","দোকানে হিসাব করে কিনি"],"৫ টাকার দুটি কয়েনে মোট কত টাকা?"],
+  ["🧮","সংখ্যা ৫১–১০০","একান্ন থেকে একশো",["৫০-এর পর ৫১, ৫২, ৫৩…","দশক ধরে ৬০, ৭০, ৮০, ৯০","শেষে ১০০ — একশো!"],"৯৯-এর পরের সংখ্যা কোনটি?"],
+  ["🔢","জোড় ও বিজোড়","জোড়া মিলিয়ে দেখি",["২, ৪, ৬, ৮, ১০ — জোড় সংখ্যা","১, ৩, ৫, ৭, ৯ — বিজোড় সংখ্যা","জোড়া বাঁধলে কেউ বাকি থাকে না"],"৭ জোড় না বিজোড়?"],
+  ["📊","ছবির হিসাব","ছবি গুনে তালিকা",["কয়টি আম, কয়টি কলা গুনো","তালিকায় সংখ্যা বসাও","কোন ফল সবচেয়ে বেশি?"],"🍌🍌🍌 🍎🍎 — কোনটা বেশি?"],
+  ["🧩","নমুনা (Pattern)","পরেরটা কী হবে?",["🔴🔵🔴🔵 — এরপর 🔴","⭐⭐🌙⭐⭐🌙 — এরপর ⭐","নিয়ম খুঁজে পরেরটা বলো"],"🟢🟢🟡🟢🟢🟡 — এরপর কী?"],
+  ["➕","দুই অঙ্কের যোগ","১২ + ৫ = ১৭",["আগে একক যোগ করি: ২+৫=৭","দশক যেমন আছে তেমন: ১","তাই ১২ + ৫ = ১৭"],"১৩ + ৪ = কত?"],
+  ["🏆","মজার অঙ্ক","খেলতে খেলতে হিসাব",["গল্পের অঙ্ক মন দিয়ে শুনি","ছবি এঁকে হিসাব করি","উত্তর মিললে ⭐ তারা!"],"রিয়ার ৪টি কলম, আরও ৩টি পেল। মোট কয়টি?"],
+ ],
+};
+
+/* ---------- stars / progress ---------- */
+let stars=+localStorage.getItem("pora_stars")||0;
+let doneLessons=new Set(JSON.parse(localStorage.getItem("pora_done")||"[]"));
+const starEl=document.getElementById("starCount");
+function showStars(){starEl.textContent=bn(stars)}
+function addStars(n,msg){
+ stars+=n;localStorage.setItem("pora_stars",stars);showStars();
+ if(msg)toast(msg);
+}
+showStars();
+
+let toastTimer;
+function toast(msg){
+ const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200);
+}
+function confetti(n=70){
+ const colors=["#ff5d8f","#ff9f2e","#ffc61a","#2ec27e","#3d9bff","#8b5cf6"];
+ for(let i=0;i<n;i++){
+  const c=document.createElement("div");c.className="confetti";
+  const s=7+Math.random()*9;
+  c.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s*0.55}px;background:${colors[i%colors.length]};animation-duration:${1.7+Math.random()*1.6}s;animation-delay:${Math.random()*0.35}s`;
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800);
+ }
+}
+function speak(text,lang){
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=lang;u.rate=0.82;u.pitch=1.12;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(lang.slice(0,2)));
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+
+/* ---------- classes ---------- */
+const classGrid=document.getElementById("classGrid");
+CLASSES.forEach(c=>{
+ const d=document.createElement(c.ready?"button":"div");
+ d.className="class-card "+(c.ready?"ready active":"soon");
+ d.innerHTML=`${c.ready?'<span class="ribbon">তৈরি!</span>':""}
+  <div class="num" style="color:${c.color}">${bn(c.n)}</div>
+  <div class="name">${c.name}</div>
+  <span class="state ${c.ready?"on":"off"}">${c.ready?"▶️ পাঠ খোলো":"শীঘ্রই আসছে"}</span>`;
+ if(c.ready)d.onclick=()=>document.getElementById("subjects").scrollIntoView({behavior:"smooth"});
+ else d.onclick=()=>toast(`🧑‍🏫 ${c.name} শীঘ্রই যোগ হচ্ছে স্যার — এখন প্রথম শ্রেণি তৈরি!`);
+ classGrid.appendChild(d);
+});
+
+/* ---------- subjects + lessons ---------- */
+let curSubject="bangla";
+const subjectGrid=document.getElementById("subjectGrid");
+Object.entries(SUBJECTS).forEach(([key,s])=>{
+ const b=document.createElement("button");
+ b.className="subject "+s.cls;b.type="button";
+ b.innerHTML=`<span class="icon">${s.icon}</span><h3>${s.name}</h3><p>${s.desc}</p>
+  <div class="meta"><span class="chip">📚 ${s.book}</span><span class="chip">🎬 অ্যানিমেশন</span><span class="chip">🎮 খেলা</span><span class="chip">🏆 কুইজ</span></div>
+  <span class="go">পাঠ দেখো →</span>`;
+ b.onclick=()=>{setSubject(key);document.getElementById("lessons").scrollIntoView({behavior:"smooth"})};
+ subjectGrid.appendChild(b);
+});
+const totalLessons=Object.values(LESSONS).reduce((a,l)=>a+l.length,0);
+document.getElementById("statLessons").textContent=bn(totalLessons);
+
+const tabsEl=document.getElementById("subjectTabs");
+Object.entries(SUBJECTS).forEach(([key,s])=>{
+ const t=document.createElement("button");
+ t.className="tab";t.type="button";t.dataset.key=key;
+ t.textContent=`${s.icon} ${s.short} (${bn(LESSONS[key].length)})`;
+ t.onclick=()=>setSubject(key);
+ tabsEl.appendChild(t);
+});
+function setSubject(key){
+ curSubject=key;
+ document.querySelectorAll(".tab").forEach(t=>{
+  t.className="tab"+(t.dataset.key===key?" sel-"+key:"");
+ });
+ const grid=document.getElementById("lessonGrid");grid.innerHTML="";
+ LESSONS[key].forEach((l,i)=>{
+  const id=key+"-"+i, done=doneLessons.has(id);
+  const b=document.createElement("button");
+  b.className="lesson"+(done?" done":"");b.type="button";
+  b.style.borderBottomColor=done?"#2ec27e":SUBJECTS[key].color;
+  b.innerHTML=`${done?'<span class="done-mark">✅ শেষ</span>':""}
+   <span class="emo">${l[0]}</span><h3>${bn(i+1)}. ${l[1]}</h3><p>${l[2]}</p>
+   <div class="tags"><span class="tag">🎬 অ্যানিমেশন</span><span class="tag">✏️ অনুশীলনী</span><span class="tag">⭐ তারা</span></div>`;
+  b.onclick=()=>openLesson(key,i);
+  grid.appendChild(b);
+ });
+}
+setSubject("bangla");
+
+/* ---------- lesson modal ---------- */
+let curLesson=null;
+const modalBg=document.getElementById("modalBg");
+function openLesson(key,i){
+ curLesson={key,i};
+ const l=LESSONS[key][i];
+ document.getElementById("mEmo").textContent=l[0];
+ document.getElementById("mTitle").textContent=l[1];
+ document.getElementById("mSub").textContent=SUBJECTS[key].name+" · পাঠ "+bn(i+1);
+ document.getElementById("mSteps").innerHTML=l[3].map((s,j)=>
+  `<div class="step"><b class="n">${bn(j+1)}</b><span>${s}</span></div>`).join("");
+ document.getElementById("mPractice").innerHTML="✏️ অনুশীলনী: "+l[4];
+ document.getElementById("mDone").textContent=doneLessons.has(key+"-"+i)?"✅ এই পাঠ শেষ করা আছে":"⭐ পাঠ শেষ করলাম!";
+ modalBg.classList.add("open");
+}
+function closeLesson(){modalBg.classList.remove("open");try{speechSynthesis.cancel()}catch(e){}}
+document.getElementById("modalClose").onclick=closeLesson;
+modalBg.addEventListener("click",e=>{if(e.target===modalBg)closeLesson()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLesson()});
+document.getElementById("mDone").onclick=()=>{
+ if(!curLesson)return;
+ const id=curLesson.key+"-"+curLesson.i;
+ if(doneLessons.has(id)){toast("এই পাঠ আগেই শেষ করেছো! 👏");return}
+ doneLessons.add(id);
+ localStorage.setItem("pora_done",JSON.stringify([...doneLessons]));
+ addStars(1,"🎉 বাহ! পাঠ শেষ — ১টি ⭐ তারা পেলে!");
+ confetti(60);closeLesson();setSubject(curSubject);
+};
+document.getElementById("mSpeak").onclick=()=>{
+ if(!curLesson)return;
+ const l=LESSONS[curLesson.key][curLesson.i];
+ speak(l[1]+". "+l[3].join(". "),curLesson.key==="english"?"en-US":"bn-BD");
+};
+
+/* ---------- letter games ---------- */
+const COLORS=["#ff5d8f","#ff9f2e","#2ec27e","#3d9bff","#8b5cf6","#14b8c4","#ec4899","#f97316"];
+const BN_LETTERS=[
+ ["অ","অজগর","🐍"],["আ","আম","🥭"],["ই","ইলিশ","🐟"],["ঈ","ঈগল","🦅"],["উ","উট","🐫"],["ঊ","ঊষা","🌅"],
+ ["ঋ","ঋতু","🍂"],["এ","একতারা","🪕"],["ঐ","ঐরাবত","🐘"],["ও","ওল","🥔"],["ঔ","ঔষধ","💊"],
+ ["ক","কলম","🖊️"],["খ","খরগোশ","🐰"],["গ","গরু","🐄"],["ঘ","ঘোড়া","🐴"],["ঙ","ব্যাঙ","🐸"],
+ ["চ","চাঁদ","🌙"],["ছ","ছাতা","☂️"],["জ","জাহাজ","🚢"],["ঝ","ঝরনা","💦"],["ঞ","মিঞা","🧔"],
+ ["ট","টিয়া","🦜"],["ঠ","ঠেলাগাড়ি","🛒"],["ড","ডাব","🥥"],["ঢ","ঢাক","🥁"],["ণ","হরিণ","🦌"],
+ ["ত","তারা","⭐"],["থ","থালা","🍽️"],["দ","দোয়েল","🐦"],["ধ","ধান","🌾"],["ন","নৌকা","⛵"],
+ ["প","পাখি","🕊️"],["ফ","ফুল","🌸"],["ব","বই","📖"],["ভ","ভালুক","🐻"],["ম","মাছ","🐠"],
+ ["য","যমুনা","🏞️"],["র","রেলগাড়ি","🚂"],["ল","লাটিম","🪀"],["শ","শাপলা","🪷"],["ষ","ষাঁড়","🐂"],
+ ["স","সূর্য","☀️"],["হ","হাতি","🐘"],["ড়","বাড়ি","🏠"],["ঢ়","আষাঢ়","🌧️"],["য়","নয়ন","👁️"],
+];
+const EN_LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((ch,i)=>{
+ const words=[["Apple","🍎"],["Ball","⚽"],["Cat","🐱"],["Dog","🐶"],["Elephant","🐘"],["Fish","🐠"],["Goat","🐐"],["Hen","🐔"],["Ice cream","🍦"],["Juice","🧃"],["Kite","🪁"],["Lion","🦁"],["Mango","🥭"],["Nose","👃"],["Orange","🍊"],["Parrot","🦜"],["Queen","👸"],["Rabbit","🐰"],["Sun","☀️"],["Tiger","🐯"],["Umbrella","☂️"],["Van","🚐"],["Watch","⌚"],["Box","📦"],["Yo-yo","🪀"],["Zebra","🦓"]];
+ return [ch,words[i][0],words[i][1]];
+});
+function letterGame(gridId,showId,data,lang,wordPrefix){
+ const grid=document.getElementById(gridId),show=document.getElementById(showId);
+ data.forEach(([glyph,word,emo],i)=>{
+  const b=document.createElement("button");
+  b.className="letter";b.type="button";b.textContent=glyph;
+  b.style.background=COLORS[i%COLORS.length];
+  b.onclick=()=>{
+   document.querySelectorAll("#"+gridId+" .letter").forEach(x=>x.classList.remove("pop"));
+   void b.offsetWidth;b.classList.add("pop");
+   show.innerHTML=`<span class="glyph bounce-in" style="color:${COLORS[i%COLORS.length]}">${glyph}</span>
+     <div class="word bounce-in"><span class="emo">${emo}</span> ${wordPrefix}${word}</div>`;
+   speak(lang==="bn-BD"?glyph+"। "+word:glyph+". "+word,lang);
+  };
+  grid.appendChild(b);
+ });
+}
+letterGame("bnGrid","bnShow",BN_LETTERS,"bn-BD","");
+letterGame("enGrid","enShow",EN_LETTERS,"en-US","");
+
+/* ---------- counting + addition games ---------- */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function shuffled(a){return a.sort(()=>Math.random()-.5)}
+function choiceButtons(el,options,answer,onRight,feedbackEl){
+ el.innerHTML="";
+ options.forEach(v=>{
+  const b=document.createElement("button");
+  b.className="choice";b.type="button";b.textContent=bn(v);
+  b.onclick=()=>{
+   if(v===answer){
+    b.classList.add("right");
+    feedbackEl.innerHTML="🎉 ঠিক হয়েছে! বাহ, তুমি তো পেরেছো!";
+    feedbackEl.style.color="#0d7a4a";
+    addStars(1);confetti(45);speak("ঠিক হয়েছে!","bn-BD");
+    el.querySelectorAll("button").forEach(x=>x.disabled=true);
+    setTimeout(onRight,1900);
+   }else{
+    b.classList.add("wrong");b.disabled=true;
+    feedbackEl.innerHTML="🙂 আরেকবার গুনে দেখো তো!";
+    feedbackEl.style.color="#d64545";
+    speak("আরেকবার গুনে দেখো","bn-BD");
+   }
+  };
+  el.appendChild(b);
+ });
+}
+const COUNT_EMO=["🍎","⭐","🐥","🌸","🎈","🍌","🐠","🦋"];
+function newCount(){
+ const n=rnd(2,10),emo=COUNT_EMO[rnd(0,COUNT_EMO.length-1)];
+ document.getElementById("countStage").innerHTML=
+  Array.from({length:n},(_,i)=>`<span style="animation-delay:${i*0.09}s">${emo}</span>`).join("");
+ document.getElementById("countFeedback").textContent="";
+ const opts=new Set([n]);
+ while(opts.size<3){const v=n+rnd(-3,3);if(v>0&&v!==n)opts.add(v)}
+ choiceButtons(document.getElementById("countChoices"),shuffled([...opts]),n,newCount,
+  document.getElementById("countFeedback"));
+}
+document.getElementById("countNext").onclick=newCount;
+newCount();
+
+function newSum(){
+ const a=rnd(1,6),b=rnd(1,6),emo=COUNT_EMO[rnd(0,COUNT_EMO.length-1)];
+ document.getElementById("sumLine").innerHTML=
+  `<span style="color:var(--pink)">${bn(a)}</span> + <span style="color:var(--blue)">${bn(b)}</span> = <span style="color:var(--orange)">?</span>`;
+ document.getElementById("sumVisual").textContent=emo.repeat(a)+"  ➕  "+emo.repeat(b);
+ document.getElementById("sumFeedback").textContent="";
+ const ans=a+b,opts=new Set([ans]);
+ while(opts.size<3){const v=ans+rnd(-3,3);if(v>0&&v!==ans)opts.add(v)}
+ choiceButtons(document.getElementById("sumChoices"),shuffled([...opts]),ans,newSum,
+  document.getElementById("sumFeedback"));
+}
+document.getElementById("sumNext").onclick=newSum;
+newSum();
+
+/* ---------- quiz ---------- */
+const QUIZ=[
+ ["‘অ’ দিয়ে কোন শব্দ হয়?",["অজগর","আম","ইলিশ"],0],
+ ["A for ___?",["Ball","Apple","Cat"],1],
+ ["৩ + ৪ = কত?",["৬","৭","৮"],1],
+ ["কোনটি ফুলের নাম?",["শাপলা","নৌকা","কলম"],0],
+ ["B for ___?",["Ball","Dog","Fish"],0],
+ ["৫ − ২ = কত?",["২","৩","৪"],1],
+ ["সপ্তাহে কয় দিন?",["৫ দিন","৬ দিন","৭ দিন"],2],
+ ["C for ___?",["Cat","Hen","Sun"],0],
+ ["১০-এর পরের সংখ্যা কোনটি?",["৯","১১","২০"],1],
+ ["আকাশের রং কোনটি?",["লাল","নীল","সবুজ"],1],
+];
+let qIdx=0,qScore=0,qOrder=[];
+function startQuiz(){
+ qIdx=0;qScore=0;qOrder=shuffled([...QUIZ.keys()]);
+ document.getElementById("quizRestart").style.display="none";
+ showQuestion();
+}
+function showQuestion(){
+ const fb=document.getElementById("quizFeedback");fb.textContent="";
+ document.getElementById("quizScore").textContent=bn(qScore);
+ if(qIdx>=QUIZ.length){
+  document.getElementById("quizStep").textContent="কুইজ শেষ! 🏆";
+  document.getElementById("quizBar").style.width="100%";
+  document.getElementById("quizQ").innerHTML=
+   `তুমি পেয়েছো ${bn(qScore)} / ${bn(QUIZ.length)} ⭐<br><span style="font-size:24px">${qScore>=8?"অসাধারণ! তুমি তো তারকা! 🌟":qScore>=5?"খুব ভালো! আরেকটু অনুশীলন করো 💪":"ভালো চেষ্টা! পাঠগুলো আবার দেখো 📖"}</span>`;
+  document.getElementById("quizChoices").innerHTML="";
+  document.getElementById("quizRestart").style.display="";
+  if(qScore>=5){addStars(2,"🏆 কুইজ শেষ! বোনাস ২টি ⭐ তারা!");confetti(110)}
+  return;
+ }
+ const [q,opts,ans]=QUIZ[qOrder[qIdx]];
+ document.getElementById("quizStep").textContent=`প্রশ্ন ${bn(qIdx+1)} / ${bn(QUIZ.length)}`;
+ document.getElementById("quizBar").style.width=(qIdx/QUIZ.length*100)+"%";
+ document.getElementById("quizQ").textContent=q;
+ const box=document.getElementById("quizChoices");box.innerHTML="";
+ opts.forEach((o,i)=>{
+  const b=document.createElement("button");
+  b.className="choice";b.type="button";b.textContent=o;b.style.fontSize="27px";
+  b.onclick=()=>{
+   box.querySelectorAll("button").forEach(x=>x.disabled=true);
+   if(i===ans){b.classList.add("right");qScore++;fb.textContent="🎉 ঠিক!";fb.style.color="#7bf1b8";addStars(1)}
+   else{b.classList.add("wrong");box.children[ans].classList.add("right");
+    fb.textContent="সঠিক উত্তর: "+opts[ans];fb.style.color="#ffb3b3"}
+   document.getElementById("quizScore").textContent=bn(qScore);
+   setTimeout(()=>{qIdx++;showQuestion()},1700);
+  };
+  box.appendChild(b);
+ });
+}
+document.getElementById("quizRestart").onclick=startQuiz;
+startQuiz();
+
+/* ---------- projector mode ---------- */
+function toggleProjector(){
+ const on=document.body.classList.toggle("projector");
+ toast(on?"🖥️ প্রজেক্টর মোড চালু — অক্ষর বড় হয়ে গেছে!":"প্রজেক্টর মোড বন্ধ");
+}
+document.getElementById("projectorBtn").onclick=toggleProjector;
+document.getElementById("projectorBtn2").onclick=toggleProjector;
+document.getElementById("fsBtn").onclick=()=>{
+ if(document.fullscreenElement)document.exitFullscreen();
+ else document.documentElement.requestFullscreen().catch(()=>toast("এই ব্রাউজারে পুরো পর্দা হচ্ছে না স্যার"));
+};
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+</script>
+</body>
+</html>
